@@ -69,6 +69,16 @@ By default, this field contains a randomly generated MCP URL path, to avoid conf
 
 You can manually specify a URL path, including adding route parameters. For example, you may need to do this if you use n8n to prototype an API and want consistent endpoint URLs.
 
+## Options
+
+* **Include Request Metadata**: Whether to include the incoming request's headers and query parameters in the tool call output data. Turn it on when your workflow needs the caller's context, for example identity headers such as `x-user-id` or `x-tenant-id` set by an MCP client or gateway. It's off by default. n8n marks the `Authorization` and `Cookie` headers as sensitive and redacts them in the UI, the same way the Webhook node does.
+
+{% hint style="warning" %}
+**Sensitive values in request metadata**
+
+The metadata includes every incoming header and query parameter. n8n redacts the `Authorization` and `Cookie` headers in the UI, but any other secrets your clients send, whether in other headers or in query parameters, appear in the execution data when this option is on.
+{% endhint %}
+
 ## Templates and examples <a href="#templates-and-examples" id="templates-and-examples"></a>
 
 
